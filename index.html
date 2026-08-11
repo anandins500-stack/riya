@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Riya ✦</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#050507;
+    color:#fff;
+    font-family:'DM Sans',sans-serif;
+    overflow-x:hidden;
+    transition:background 1.2s ease;
+}
+
+button{
+    font:inherit;
+}
+
+section{
+    position:relative;
+}
+
+::-webkit-scrollbar{
+    width:5px;
+}
+
+::-webkit-scrollbar-track{
+    background:#050507;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#6d4b9e;
+    border-radius:20px;
+}
+
+
+/* =====================================================
+   LOADER
+===================================================== */
+
+.loader{
+    position:fixed;
+    inset:0;
+    z-index:99999;
+    background:#030304;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    transition:1s;
+}
+
+.loader.hide{
+    opacity:0;
+    visibility:hidden;
+}
+
+.loader-small{
+    color:#666;
+    font-size:10px;
+    letter-spacing:5px;
+    text-transform:uppercase;
+    margin-bottom:20px;
+}
+
+.loader-name{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(60px,14vw,140px);
+    font-weight:500;
+    background:linear-gradient(90deg,#fff,#b991ff,#fff);
+    background-size:200%;
+    -webkit-background-clip:text;
+    color:transparent;
+    animation:shine 3s linear infinite;
+}
+
+.loader-line{
+    width:0;
+    height:1px;
+    background:#ad7dff;
+    margin-top:25px;
+    animation:loadline 2.5s ease forwards;
+}
+
+@keyframes shine{
+    to{background-position:200%;}
+}
+
+@keyframes loadline{
+    to{width:120px;}
+}
+
+
+/* =====================================================
+   CURSOR
+===================================================== */
+
+.cursor-glow{
+    position:fixed;
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    pointer-events:none;
+    transform:translate(-50%,-50%);
+    background:radial-gradient(
+        circle,
+        rgba(177,130,255,.13),
+        transparent 70%
+    );
+    z-index:9998;
+}
+
+
+/* =====================================================
+   PARTICLES
+===================================================== */
+
+.particle{
+    position:fixed;
+    width:2px;
+    height:2px;
+    background:#fff;
+    border-radius:50%;
+    opacity:.35;
+    pointer-events:none;
+    animation:floatUp linear infinite;
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(105vh);
+        opacity:0;
+    }
+
+    20%{opacity:.5;}
+    80%{opacity:.5;}
+
+    to{
+        transform:translateY(-10vh);
+        opacity:0;
+    }
+}
+
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    overflow:hidden;
+    padding:30px 20px;
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    width:700px;
+    height:700px;
+    border-radius:50%;
+    background:radial-gradient(
+        circle,
+        rgba(125,75,220,.18),
+        transparent 68%
+    );
+    filter:blur(25px);
+}
+
+.hero-content{
+    position:relative;
+    z-index:3;
+}
+
+.eyebrow{
+    color:#ad7cf4;
+    font-size:10px;
+    letter-spacing:6px;
+    text-transform:uppercase;
+    margin-bottom:25px;
+}
+
+.hero h1{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(70px,15vw,160px);
+    line-height:.85;
+    font-weight:500;
+    letter-spacing:-7px;
+}
+
+.hero h1 span{
+    color:#ba91ff;
+    font-style:italic;
+}
+
+.hero-text{
+    max-width:560px;
+    margin:35px auto;
+    color:#85858b;
+    font-size:14px;
+    line-height:1.9;
+}
+
+.main-btn{
+    border:1px solid rgba(255,255,255,.18);
+    background:rgba(255,255,255,.04);
+    color:#fff;
+    padding:14px 28px;
+    border-radius:50px;
+    cursor:pointer;
+    transition:.4s;
+}
+
+.main-btn:hover{
+    background:#fff;
+    color:#050507;
+    transform:translateY(-4px);
+    box-shadow:0 15px 50px rgba(170,100,255,.3);
+}
+
+
+/* =====================================================
+   TEACHER SECTION
+===================================================== */
+
+.teacher{
+    min-height:100vh;
+    padding:120px 20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.teacher-inner{
+    width:min(1000px,94vw);
+}
+
+.number{
+    color:#666;
+    font-size:10px;
+    letter-spacing:4px;
+    margin-bottom:25px;
+}
+
+.teacher-title{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(42px,7vw,82px);
+    font-weight:500;
+    line-height:1.05;
+    max-width:850px;
+}
+
+.teacher-title em{
+    color:#b78cf5;
+}
+
+.teacher-text{
+    color:#85858b;
+    max-width:620px;
+    margin-top:30px;
+    line-height:1.9;
+}
+
+.quote{
+    margin-top:65px;
+    padding:35px;
+    border-left:1px solid #9b70d7;
+    background:linear-gradient(
+        90deg,
+        rgba(150,100,230,.08),
+        transparent
+    );
+}
+
+.quote p{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(22px,4vw,35px);
+    line-height:1.45;
+}
+
+.quote small{
+    display:block;
+    margin-top:18px;
+    color:#666;
+    letter-spacing:3px;
+}
+
+
+/* =====================================================
+   PHOTO
+===================================================== */
+
+.photo-section{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:100px 20px;
+}
+
+.photo-card{
+    width:min(390px,90vw);
+    padding:10px;
+    border-radius:28px;
+    background:linear-gradient(
+        135deg,
+        rgba(255,255,255,.16),
+        rgba(255,255,255,.02)
+    );
+    box-shadow:0 30px 100px rgba(0,0,0,.55);
+    cursor:pointer;
+    transition:.7s;
+}
+
+.photo-card:hover{
+    transform:rotate(-2deg) scale(1.03);
+}
+
+.photo-card img{
+    width:100%;
+    aspect-ratio:4/5;
+    object-fit:cover;
+    display:block;
+    border-radius:20px;
+    background:#111;
+}
+
+.photo-info{
+    text-align:center;
+    padding:20px 10px 10px;
+}
+
+.photo-info h2{
+    font-family:'Playfair Display',serif;
+    font-size:32px;
+    font-weight:500;
+}
+
+.photo-info p{
+    color:#666;
+    font-size:9px;
+    letter-spacing:3px;
+    margin-top:7px;
+}
+
+
+/* =====================================================
+   FLOWER
+===================================================== */
+
+.flower-section{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:100px 20px;
+    overflow:hidden;
+}
+
+.flower-content{
+    text-align:center;
+}
+
+.flower-title{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(38px,6vw,65px);
+    font-weight:500;
+}
+
+.flower-sub{
+    color:#777;
+    margin-top:12px;
+    font-size:13px;
+}
+
+.garden{
+    width:280px;
+    height:350px;
+    position:relative;
+    margin:50px auto 20px;
+}
+
+.flower-stem{
+    position:absolute;
+    width:7px;
+    height:0;
+    background:linear-gradient(#4f9a62,#214d30);
+    left:50%;
+    bottom:30px;
+    transform:translateX(-50%);
+    border-radius:10px;
+    transition:1.5s;
+}
+
+.flower-bloom .flower-stem{
+    height:220px;
+}
+
+.leaf{
+    position:absolute;
+    width:80px;
+    height:35px;
+    background:#315e3b;
+    border-radius:100% 0 100% 0;
+    opacity:0;
+    transition:1s;
+}
+
+.leaf.one{
+    left:62px;
+    bottom:130px;
+    transform:rotate(25deg);
+}
+
+.leaf.two{
+    right:60px;
+    bottom:100px;
+    transform:rotate(-25deg) scaleX(-1);
+}
+
+.flower-bloom .leaf{
+    opacity:1;
+}
+
+.flower{
+    position:absolute;
+    left:50%;
+    bottom:225px;
+    width:30px;
+    height:30px;
+    transform:translateX(-50%) scale(.1);
+    opacity:0;
+    transition:1.3s cubic-bezier(.2,1.5,.4,1);
+}
+
+.flower-bloom .flower{
+    transform:translateX(-50%) scale(1);
+    opacity:1;
+}
+
+.petal{
+    position:absolute;
+    width:75px;
+    height:105px;
+    background:linear-gradient(
+        135deg,
+        #c69aff,
+        #7043a5
+    );
+    border-radius:70% 70% 50% 50%;
+    left:50%;
+    top:50%;
+    transform-origin:bottom center;
+}
+
+.petal:nth-child(1){
+    transform:translate(-50%,-100%) rotate(0deg);
+}
+
+.petal:nth-child(2){
+    transform:translate(-50%,-100%) rotate(72deg);
+}
+
+.petal:nth-child(3){
+    transform:translate(-50%,-100%) rotate(144deg);
+}
+
+.petal:nth-child(4){
+    transform:translate(-50%,-100%) rotate(216deg);
+}
+
+.petal:nth-child(5){
+    transform:translate(-50%,-100%) rotate(288deg);
+}
+
+.flower-center{
+    position:absolute;
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    background:#f4d67a;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    z-index:3;
+}
+
+.water-btn{
+    border:1px solid rgba(255,255,255,.15);
+    background:rgba(255,255,255,.04);
+    color:#fff;
+    border-radius:50px;
+    padding:13px 24px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.water-btn:hover{
+    background:#fff;
+    color:#111;
+}
+
+.flower-message{
+    height:0;
+    opacity:0;
+    overflow:hidden;
+    transition:1s;
+    color:#b993f4;
+    font-family:'Playfair Display',serif;
+    font-size:22px;
+}
+
+.flower-message.show{
+    height:80px;
+    opacity:1;
+}
+
+
+/* =====================================================
+   BUTTERFLY
+===================================================== */
+
+.butterfly{
+    position:fixed;
+    left:-100px;
+    top:55%;
+    z-index:100;
+    font-size:28px;
+    cursor:pointer;
+    animation:flyButterfly 14s linear infinite;
+    filter:drop-shadow(0 0 10px #bd8fff);
+}
+
+@keyframes flyButterfly{
+    0%{
+        left:-80px;
+        top:60%;
+        transform:rotate(10deg);
+    }
+
+    25%{
+        left:25%;
+        top:30%;
+    }
+
+    50%{
+        left:55%;
+        top:65%;
+    }
+
+    75%{
+        left:80%;
+        top:25%;
+    }
+
+    100%{
+        left:110%;
+        top:55%;
+    }
+}
+
+
+/* =====================================================
+   QUESTIONS
+===================================================== */
+
+.quiz{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:100px 20px;
+}
+
+.quiz-box{
+    width:min(820px,94vw);
+}
+
+.quiz-head{
+    display:flex;
+    justify-content:space-between;
+    color:#666;
+    font-size:10px;
+    letter-spacing:3px;
+}
+
+.progress{
+    height:2px;
+    background:#17171b;
+    margin:30px 0 60px;
+}
+
+.progress-bar{
+    height:100%;
+    width:0;
+    background:#b88cff;
+    transition:.5s;
+}
+
+.question{
+    display:none;
+    animation:questionIn .6s ease;
+}
+
+.question.active{
+    display:block;
+}
+
+@keyframes questionIn{
+    from{
+        opacity:0;
+        transform:translateY(25px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.question h2{
+    font-family:'Playfair Display',serif;
+    font-weight:500;
+    font-size:clamp(38px,6vw,65px);
+    line-height:1.05;
+}
+
+.question p{
+    color:#666;
+    margin-top:12px;
+}
+
+.options{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin-top:45px;
+}
+
+.option{
+    border:1px solid rgba(255,255,255,.08);
+    background:rgba(255,255,255,.025);
+    color:#aaa;
+    border-radius:16px;
+    padding:22px;
+    text-align:left;
+    cursor:pointer;
+    transition:.35s;
+}
+
+.option:hover{
+    border-color:#a875e7;
+    color:#fff;
+    transform:translateY(-4px);
+}
+
+.option.selected{
+    background:rgba(180,140,255,.12);
+    border-color:#bb8cff;
+    color:#fff;
+}
+
+
+/* =====================================================
+   MOOD
+===================================================== */
+
+.mood{
+    min-height:80vh;
+    padding:100px 20px;
+    text-align:center;
+}
+
+.mood h2{
+    font-family:'Playfair Display',serif;
+    font-size:50px;
+    font-weight:500;
+}
+
+.mood p{
+    color:#777;
+    margin-top:12px;
+}
+
+.mood-grid{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-top:45px;
+}
+
+.mood-btn{
+    padding:18px 25px;
+    border-radius:18px;
+    border:1px solid rgba(255,255,255,.08);
+    background:rgba(255,255,255,.03);
+    color:#aaa;
+    cursor:pointer;
+    transition:.4s;
+}
+
+.mood-btn:hover{
+    transform:translateY(-5px);
+    color:#fff;
+    border-color:#a477dd;
+}
+
+
+/* =====================================================
+   LETTER
+===================================================== */
+
+.letter-section{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:100px 20px;
+}
+
+.envelope{
+    width:min(620px,94vw);
+    text-align:center;
+}
+
+.envelope-icon{
+    font-size:80px;
+    cursor:pointer;
+    transition:.6s;
+    display:inline-block;
+}
+
+.envelope-icon:hover{
+    transform:scale(1.12) rotate(-4deg);
+}
+
+.letter{
+    max-height:0;
+    opacity:0;
+    overflow:hidden;
+    transition:1.3s;
+}
+
+.letter.open{
+    max-height:500px;
+    opacity:1;
+    margin-top:35px;
+}
+
+.letter-paper{
+    padding:45px 30px;
+    background:#eee8f4;
+    color:#242027;
+    border-radius:4px;
+    transform:rotate(-1deg);
+    box-shadow:0 25px 80px rgba(0,0,0,.5);
+}
+
+.letter-paper h2{
+    font-family:'Playfair Display',serif;
+    font-size:35px;
+}
+
+.letter-paper p{
+    margin-top:22px;
+    line-height:1.9;
+    font-size:14px;
+}
+
+
+/* =====================================================
+   MYSTERY BOX
+===================================================== */
+
+.mystery{
+    min-height:80vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:100px 20px;
+}
+
+.mystery h2{
+    font-family:'Playfair Display',serif;
+    font-size:50px;
+    font-weight:500;
+}
+
+.mystery p{
+    color:#666;
+    margin-top:10px;
+}
+
+.box{
+    font-size:90px;
+    cursor:pointer;
+    margin-top:45px;
+    display:inline-block;
+    transition:.5s;
+}
+
+.box:hover{
+    transform:scale(1.1) rotate(-5deg);
+}
+
+.mystery-result{
+    opacity:0;
+    transform:translateY(20px);
+    transition:1s;
+    color:#b98cff;
+    font-family:'Playfair Display',serif;
+    font-size:25px;
+    margin-top:25px;
+}
+
+.mystery-result.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+
+/* =====================================================
+   FINAL
+===================================================== */
+
+.final{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:100px 20px;
+}
+
+.final-content{
+    max-width:750px;
+}
+
+.final-small{
+    color:#666;
+    letter-spacing:5px;
+    font-size:9px;
+}
+
+.final h2{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(45px,8vw,90px);
+    font-weight:500;
+    margin-top:20px;
+    line-height:1;
+}
+
+.final h2 span{
+    color:#b98cff;
+    font-style:italic;
+}
+
+.final-line{
+    color:#888;
+    line-height:2;
+    margin-top:30px;
+    font-family:'Playfair Display',serif;
+    font-size:20px;
+}
+
+.final-secret{
+    margin-top:50px;
+    padding:14px 26px;
+    border-radius:50px;
+    background:transparent;
+    color:#fff;
+    border:1px solid rgba(255,255,255,.15);
+    cursor:pointer;
+}
+
+.final-secret:hover{
+    background:#fff;
+    color:#050507;
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+footer{
+    padding:60px 20px;
+    text-align:center;
+    color:#444;
+    font-size:9px;
+    letter-spacing:4px;
+}
+
+
+/* =====================================================
+   CLICK PARTICLES
+===================================================== */
+
+.click{
+    position:fixed;
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:#c29aff;
+    pointer-events:none;
+    z-index:9997;
+    animation:click .7s ease forwards;
+}
+
+@keyframes click{
+    to{
+        transform:scale(13);
+        opacity:0;
+    }
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media(max-width:650px){
+
+    .hero h1{
+        letter-spacing:-4px;
+    }
+
+    .options{
+        grid-template-columns:1fr;
+    }
+
+    .quote{
+        padding:25px;
+    }
+
+    .flower-section{
+        overflow:hidden;
+    }
+
+    .mood h2{
+        font-size:42px;
+    }
+
+    .letter-paper{
+        padding:35px 20px;
+    }
+
+}
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     LOADER
+===================================================== -->
+
+<div class="loader" id="loader">
+
+    <div class="loader-small">
+        a little world made for
+    </div>
+
+    <div class="loader-name">
+        Riya
+    </div>
+
+    <div class="loader-line"></div>
+
+</div>
+
+
+<!-- CURSOR -->
+
+<div class="cursor-glow" id="cursor"></div>
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="eyebrow">
+            something a little different
+        </div>
+
+        <h1>
+            For <span>Riya.</span>
+        </h1>
+
+        <p class="hero-text">
+            Some people become memorable without even trying.
+            Maybe that's what makes them special.
+        </p>
+
+        <button class="main-btn"
+                onclick="goTo('teacher')">
+            Enter the little world ✦
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     TEACHER
+===================================================== -->
+
+<section class="teacher" id="teacher">
+
+    <div class="teacher-inner">
+
+        <div class="number">
+            01 — THE PERSON
+        </div>
+
+        <h2 class="teacher-title">
+            Some people teach
+            <em>lessons.</em>
+            Some people leave
+            an impression.
+        </h2>
+
+        <p class="teacher-text">
+            Being a teacher isn't only about what's written on a board.
+            Sometimes it's the patience, the way someone explains things,
+            the calm they carry, and the little impact they leave behind.
+        </p>
+
+        <div class="quote">
+
+            <p>
+                “Some teachers teach from books...
+                and some quietly become a beautiful
+                lesson in life.”
+            </p>
+
+            <small>
+                — FOR RIYA
+            </small>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     PHOTO
+===================================================== -->
+
+<section class="photo-section">
+
+    <div class="photo-card"
+         onclick="photoMagic()">
+
+        <img src="riya.jpg"
+             alt="Riya"
+             onerror="this.style.opacity='.12'">
+
+        <div class="photo-info">
+
+            <h2>Riya</h2>
+
+            <p>
+                THE SMILE BEHIND THE STORY
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     FLOWER
+===================================================== -->
+
+<section class="flower-section">
+
+    <div class="flower-content">
+
+        <div class="number">
+            02 — SOMETHING TO DISCOVER
+        </div>
+
+        <h2 class="flower-title">
+            Help something bloom.
+        </h2>
+
+        <p class="flower-sub">
+            Maybe a little patience is all it needs.
+        </p>
+
+        <div class="garden" id="garden">
+
+            <div class="flower-stem"></div>
+
+            <div class="leaf one"></div>
+            <div class="leaf two"></div>
+
+            <div class="flower">
+
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+
+                <div class="flower-center"></div>
+
+            </div>
+
+        </div>
+
+        <button class="water-btn"
+                onclick="waterFlower()">
+            💧 Give it some water
+        </button>
+
+        <div class="flower-message"
+             id="flowerMessage">
+
+            Some things bloom quietly...
+            just like beautiful moments.
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     BUTTERFLY
+===================================================== -->
+
+<div class="butterfly"
+     onclick="catchButterfly()"
+     title="Catch me">
+    🦋
+</div>
+
+
+<!-- =====================================================
+     QUIZ
+===================================================== -->
+
+<section class="quiz" id="quiz">
+
+    <div class="quiz-box">
+
+        <div class="quiz-head">
+
+            <span>
+                GET TO KNOW RIYA
+            </span>
+
+            <span id="qNumber">
+                01 / 07
+            </span>
+
+        </div>
+
+        <div class="progress">
+
+            <div class="progress-bar"
+                 id="progressBar">
+            </div>
+
+        </div>
+
+
+        <!-- Q1 -->
+
+        <div class="question active">
+
+            <h2>
+                What's your kind of vibe?
+            </h2>
+
+            <p>
+                Pick whatever feels most like you.
+            </p>
+
+            <div class="options">
+
+                <button class="option"
+                    onclick="answer(this,'Calm')">
+                    🌙 Calm & quiet
+                </button>
+
+                <button class="option"
+                    onclick="answer(this,'Fun')">
+                    ✨ Fun & chaotic
+                </button>
+
+                <button class="option"
+                    onclick="answer(this,'Peaceful')">
+                    ☕ Peaceful
+                </button>
+
+                <button class="option"
+                    onclick="answer(this,'Creative')">
+                    🎨 Creative
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Q2 -->
+
+        <div class="question">
+
+            <h2>
+                Perfect free time?
+            </h2>
+
+            <p>
+                Your little escape from everything.
+            </p>
+
+            <div class="options">
+
+                <button class="option"
+                    onclick="answer(this,'Movies')">
+                    🎬 Movies
+                </button>
+
+                <button class="option"
+                    onclick="answer(this,'Music')">
+                    🎧 Music
+                </button>
+
+                <button class="option"
+                    onclick="answer(this,'Reading')">
+                    📚 Reading
+                </button>
+
+                <button class="option"
+                    onclick="answer(this,'Travel')">
+                    🌿 Going somewhere
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Q3 -->
+
+        <div class="question">
+
+            <h2>
+                Pick your sky.
+            </h2>
+
+            <p>
+                This one changes the atmosphere.
+            </p>
+
+            <div class="options">
+
+                <button class="option"
+                    onclick="answer(this,'Sunrise')">
+                    🌅 Sunrise
+                </button>
+
+                <button class="option"
+                    onclick="answer(this,'Night')">
+                    🌌 Night sky
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Q4 -->
+
+        <div class="question">
+
+            <h2>
+                Tea or coffee?
+            </h2>
+
+            <p>
+                A very serious question. ☕
+            </p>
+
+            <div class="options">
+
+                <button class="option"
+                    onclick="answer(this,'Tea')">
+                    🍵 Tea
+                </button>
+
+                <button class="option"
+                    onclick="answer(this,'Coffee')">
+                    ☕ Coffee
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Q5 -->
+
+        <div class="question">
+
+            <h2>
+                What makes you happiest?
+            </h2>
+
+            <p>
+                Pick the little thing you value most.
+            </p>
+
+            <div class="options">
+
+                <button class="option"
+                    onclick="answer(this,'Surprises')">
+                    🎁 Small surprises
+                </button>
+
+                <button class="option"
+                    onclick="answer(this,'Conversations')">
+                    🫶 Good conversations
+                </button>
+
+                <button class="option"
+                    onclick="answer(this,'Laughter')">
+                    😂 Making people laugh
+                </button>
+
+                <button class="option"
+                    onclick="answer(this,'Peace')">
+                    🌸 Peaceful moments
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Q6 -->
+
+        <div class="question">
+
+            <h2>
+                Mountains or beach?
+            </h2>
+
+            <p>
+                Where would you disappear for a day?
+            </p>
+
+            <div class="options">
+
+                <button class="option"
+                    onclick="answer(this,'Mountains')">
+                    🏔️ Mountains
+                </button>
+
+                <button class="option"
+                    onclick="answer(this,'Beach')">
+                    🏖️ Beach
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Q7 -->
+
+        <div class="question">
+
+            <h2>
+                One word that describes you?
+            </h2>
+
+            <p>
+                Choose the one that feels right.
+            </p>
+
+            <div class="options">
+
+                <button class="option"
+                    onclick="answer(this,'Kind')">
+                    🌸 Kind
+                </button>
+
+                <button class="option"
+                    onclick="answer(this,'Strong')">
+                    ⚡ Strong
+                </button>
+
+                <button class="option"
+                    onclick="answer(this,'Creative')">
+                    🎨 Creative
+                </button>
+
+                <button class="option"
+                    onclick="answer(this,'Mysterious')">
+                    🌙 Mysterious
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     MOOD
+===================================================== -->
+
+<section class="mood">
+
+    <h2>
+        Choose your mood.
+    </h2>
+
+    <p>
+        The world changes with your choice.
+    </p>
+
+    <div class="mood-grid">
+
+        <button class="mood-btn"
+                onclick="setMood('calm')">
+            🌙 Calm
+        </button>
+
+        <button class="mood-btn"
+                onclick="setMood('dreamy')">
+            ✨ Dreamy
+        </button>
+
+        <button class="mood-btn"
+                onclick="setMood('sunny')">
+            ☀️ Happy
+        </button>
+
+        <button class="mood-btn"
+                onclick="setMood('rain')">
+            🌧️ Rainy
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     LETTER
+===================================================== -->
+
+<section class="letter-section">
+
+    <div class="envelope">
+
+        <div class="number">
+            03 — A LITTLE NOTE
+        </div>
+
+        <div class="envelope-icon"
+             onclick="openLetter()">
+            💌
+        </div>
+
+        <p style="color:#777;margin-top:10px;">
+            Tap the envelope.
+        </p>
+
+        <div class="letter"
+             id="letter">
+
+            <div class="letter-paper">
+
+                <h2>
+                    A few words for you
+                </h2>
+
+                <p>
+                    I could have written a thousand words,
+                    but sometimes a simple thank you carries
+                    more meaning.
+                </p>
+
+                <p>
+                    It's often the smallest things —
+                    the patience, the smile, the way you listen —
+                    that people remember.
+                </p>
+
+                <p>
+                    So this little corner of the internet
+                    is simply a small way of saying:
+                    you are appreciated.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     MYSTERY BOX
+===================================================== -->
+
+<section class="mystery">
+
+    <div>
+
+        <h2>
+            One last little box.
+        </h2>
+
+        <p>
+            It says “don't open it.” 👀
+        </p>
+
+        <div class="box"
+             onclick="openBox()">
+            🎁
+        </div>
+
+        <div class="mystery-result"
+             id="boxResult">
+
+            You found it. ✦<br>
+            Curiosity looks good on you.
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     FINAL
+===================================================== -->
+
+<section class="final">
+
+    <div class="final-content">
+
+        <div class="final-small">
+            AND THAT'S THE LITTLE WORLD
+        </div>
+
+        <h2>
+            For <span>Riya.</span>
+        </h2>
+
+        <p class="final-line">
+            “Some people enter your story quietly...
+            but somehow leave a beautiful page behind.”
+        </p>
+
+        <button class="final-secret"
+                onclick="finalSurprise()">
+            One last thing ✦
+        </button>
+
+        <div id="finalMessage"
+             style="margin-top:30px;color:#b991ff;font-family:'Playfair Display',serif;font-size:22px;opacity:0;transition:1s;">
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer>
+    MADE WITH ✦ FOR RIYA
+</footer>
+
+
+<script>
+
+/* =====================================================
+   LOADER
+===================================================== */
+
+window.addEventListener("load",()=>{
+
+    setTimeout(()=>{
+
+        document
+        .getElementById("loader")
+        .classList.add("hide");
+
+    },3500);
+
+});
+
+
+/* =====================================================
+   CURSOR
+===================================================== */
+
+const cursor =
+document.getElementById("cursor");
+
+document.addEventListener("mousemove",(e)=>{
+
+    cursor.style.left =
+        e.clientX + "px";
+
+    cursor.style.top =
+        e.clientY + "px";
+
+});
+
+
+/* =====================================================
+   PARTICLES
+===================================================== */
+
+for(let i=0;i<60;i++){
+
+    const p =
+    document.createElement("div");
+
+    p.className="particle";
+
+    p.style.left =
+        Math.random()*100+"vw";
+
+    p.style.animationDuration =
+        (5+Math.random()*10)+"s";
+
+    p.style.animationDelay =
+        Math.random()*8+"s";
+
+    document.body.appendChild(p);
+
+}
+
+
+/* =====================================================
+   CLICK EFFECT
+===================================================== */
+
+document.addEventListener("click",(e)=>{
+
+    const c =
+    document.createElement("div");
+
+    c.className="click";
+
+    c.style.left =
+        (e.clientX-4)+"px";
+
+    c.style.top =
+        (e.clientY-4)+"px";
+
+    document.body.appendChild(c);
+
+    setTimeout(()=>{
+        c.remove();
+    },700);
+
+});
+
+
+/* =====================================================
+   SCROLL
+===================================================== */
+
+function goTo(id){
+
+    document
+    .getElementById(id)
+    .scrollIntoView({
+        behavior:"smooth"
+    });
+
+}
+
+
+/* =====================================================
+   PHOTO MAGIC
+===================================================== */
+
+function photoMagic(){
+
+    document.body.style.background =
+        "radial-gradient(circle at center,#21142f,#050507 70%)";
+
+    setTimeout(()=>{
+
+        document.body.style.background =
+            "#050507";
+
+    },1500);
+
+}
+
+
+/* =====================================================
+   FLOWER
+===================================================== */
+
+let flowerClicks=0;
+
+function waterFlower(){
+
+    flowerClicks++;
+
+    const garden =
+        document.getElementById("garden");
+
+    garden.classList.add("flower-bloom");
+
+    if(flowerClicks>=1){
+
+        document
+        .getElementById("flowerMessage")
+        .classList.add("show");
+
+    }
+
+}
+
+
+/* =====================================================
+   BUTTERFLY
+===================================================== */
+
+function catchButterfly(){
+
+    alert(
+        "🦋 You found me!\n\nSome moments arrive quietly... and somehow stay with us."
+    );
+
+}
+
+
+/* =====================================================
+   QUIZ
+===================================================== */
+
+const questions =
+document.querySelectorAll(".question");
+
+let currentQuestion=0;
+
+let answers=[];
+
+const progress =
+document.getElementById("progressBar");
+
+const qNumber =
+document.getElementById("qNumber");
+
+
+function answer(button,value){
+
+    const options =
+        button.parentElement
+        .querySelectorAll(".option");
+
+    options.forEach(btn=>{
+        btn.classList.remove("selected");
+    });
+
+    button.classList.add("selected");
+
+    answers.push(value);
+
+    /* atmosphere reactions */
+
+    if(value==="Night"){
+
+        document.body.style.background =
+        "radial-gradient(circle at center,#12102d,#050507 75%)";
+
+    }
+
+    if(value==="Sunrise"){
+
+        document.body.style.background =
+        "radial-gradient(circle at center,#2b1c17,#050507 75%)";
+
+    }
+
+    if(value==="Coffee"){
+
+        document.body.style.background =
+        "radial-gradient(circle at center,#24170f,#050507 75%)";
+
+    }
+
+    if(value==="Tea"){
+
+        document.body.style.background =
+        "radial-gradient(circle at center,#17251a,#050507 75%)";
+
+    }
+
+
+    setTimeout(()=>{
+
+        currentQuestion++;
+
+        if(currentQuestion < questions.length){
+
+            questions.forEach(q=>{
+                q.classList.remove("active");
+            });
+
+            questions[currentQuestion]
+                .classList.add("active");
+
+            const percent =
+                ((currentQuestion+1) /
+                questions.length)*100;
+
+            progress.style.width =
+                percent+"%";
+
+            qNumber.innerText =
+                String(currentQuestion+1)
+                .padStart(2,"0")
+                +" / "
+                +String(questions.length)
+                .padStart(2,"0");
+
+        }else{
+
+            progress.style.width="100%";
+
+            setTimeout(()=>{
+
+                alert(
+                    "✨ That's enough about you for now.\n\nMaybe the little world knows you a tiny bit better."
+                );
+
+            },400);
+
+        }
+
+    },450);
+
+}
+
+
+/* =====================================================
+   MOOD
+===================================================== */
+
+function setMood(mood){
+
+    if(mood==="calm"){
+
+        document.body.style.background =
+        "radial-gradient(circle at center,#11152a,#050507 75%)";
+
+    }
+
+    if(mood==="dreamy"){
+
+        document.body.style.background =
+        "radial-gradient(circle at center,#20142e,#050507 75%)";
+
+    }
+
+    if(mood==="sunny"){
+
+        document.body.style.background =
+        "radial-gradient(circle at center,#2c2115,#050507 75%)";
+
+    }
+
+    if(mood==="rain"){
+
+        document.body.style.background =
+        "radial-gradient(circle at center,#101c25,#050507 75%)";
+
+    }
+
+}
+
+
+/* =====================================================
+   LETTER
+===================================================== */
+
+function openLetter(){
+
+    document
+    .getElementById("letter")
+    .classList.toggle("open");
+
+}
+
+
+/* =====================================================
+   MYSTERY BOX
+===================================================== */
+
+function openBox(){
+
+    const result =
+        document.getElementById("boxResult");
+
+    result.classList.add("show");
+
+}
+
+
+/* =====================================================
+   FINAL SURPRISE
+===================================================== */
+
+function finalSurprise(){
+
+    const message =
+        document.getElementById("finalMessage");
+
+    message.innerHTML =
+        "Thank you for being someone worth making a little world for. ✦";
+
+    message.style.opacity="1";
+
+    for(let i=0;i<35;i++){
+
+        setTimeout(()=>{
+
+            const spark =
+                document.createElement("div");
+
+            spark.innerHTML="✦";
+
+            spark.style.position="fixed";
+            spark.style.left=
+                Math.random()*100+"vw";
+            spark.style.top=
+                Math.random()*100+"vh";
+            spark.style.color="#c29aff";
+            spark.style.fontSize=
+                (10+Math.random()*20)+"px";
+            spark.style.pointerEvents="none";
+            spark.style.zIndex="9999";
+
+            document.body.appendChild(spark);
+
+            setTimeout(()=>{
+                spark.remove();
+            },1500);
+
+        },i*35);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
